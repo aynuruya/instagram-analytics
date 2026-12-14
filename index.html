@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Moonwatch – Instagram Social Analytics</title>
+<title>Instagram Analytics – Followers &amp; Unfollowers</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +26,7 @@ main{max-width:920px;margin:0 auto;padding:26px 18px 70px}
 .sweep{animation:sweep 7s ease-in-out infinite}
 @keyframes sweep{0%{transform:translateX(-140px)}60%,100%{transform:translateX(220px)}}
 .kicker{color:var(--dim);font-size:.95rem;letter-spacing:.04em}
-h1{font:300 clamp(2.4rem,8vw,3.8rem)/1.05 var(--serif);margin:4px 0 8px;background:linear-gradient(100deg,#9fc6e8 20%,#ffffff 45%,#9fc6e8 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+h1{font:300 clamp(2rem,7.5vw,3.5rem)/1.05 var(--serif);margin:4px 0 8px;background:linear-gradient(100deg,#9fc6e8 20%,#ffffff 45%,#9fc6e8 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:-250% 0}}
 .sub{color:var(--dim);max-width:48ch;margin:0 auto}
 .phase{font:italic 300 1.15rem var(--serif);color:var(--glow);margin-top:14px;min-height:1.7em}
@@ -70,17 +70,58 @@ input[type=search]{flex:1;min-width:0;background:rgba(4,12,28,.55);color:var(--t
 .list li{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.list li:last-child{border:0}
 .list a{color:var(--text);text-decoration:none;word-break:break-all}.list a:hover{color:var(--glow);text-decoration:underline}.list small{color:var(--dim);flex:none}
 .foot{color:var(--dim);font-size:.85rem;text-align:center;margin-top:30px}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;left:-20%;width:140%;height:38vh;top:-8vh;filter:blur(42px);opacity:.5;background:linear-gradient(90deg,transparent,rgba(124,200,255,.38),rgba(159,240,238,.3),rgba(130,150,255,.25),transparent);transform-origin:50% 0;animation:wave 14s ease-in-out infinite alternate}
+.aurora i:nth-child(2){top:3vh;opacity:.32;animation-duration:19s;animation-direction:alternate-reverse;background:linear-gradient(90deg,transparent,rgba(159,240,238,.32),rgba(124,200,255,.3),transparent)}
+@keyframes wave{0%{transform:translateX(-7%) skewY(-3deg) scaleY(.8)}100%{transform:translateX(7%) skewY(3deg) scaleY(1.35)}}
+.sp{position:absolute;font-size:18px;color:#eaf6ff;text-shadow:0 0 12px #9fdcff;opacity:0;animation:tw 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(90deg)}}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(200,235,255,.7);animation:ring 1.9s ease-out both;pointer-events:none}
+@keyframes ring{to{transform:scale(3.4);opacity:0}}
+#moon{transition:transform .5s ease-out}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+.tile{transition:transform .3s,border-color .3s;animation:pop .85s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*.12s)}
+.tile:hover{transform:translateY(-4px);border-color:rgba(190,230,255,.5)}
+.tile::after{content:"";position:absolute;inset:0;background:radial-gradient(190px circle at var(--mx,50%) var(--my,-60%),rgba(190,230,255,.17),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}.tile:hover::after{opacity:1}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.94)}}
+.list li{transition:background .2s}.list li:hover{background:rgba(143,211,255,.07)}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes ang{to{--ang:360deg}}
+.card{position:relative;background:linear-gradient(160deg,rgba(24,46,86,.64),rgba(7,17,38,.66));border-color:rgba(143,211,255,.13);box-shadow:0 34px 80px -42px #000,0 1px 0 rgba(255,255,255,.13) inset,0 0 60px -30px rgba(124,200,255,.35)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 68%,rgba(190,232,255,.95) 84%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:ang 8s linear infinite}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.075) 50%,transparent 58%);background-size:260% 100%;background-position:160% 0;animation:cardshine 10s ease-in-out infinite;animation-delay:calc(var(--d,0)*1s)}
+@keyframes cardshine{0%,50%{background-position:160% 0}100%{background-position:-160% 0}}
+h2{display:inline-block;position:relative;margin:0 0 12px;background:linear-gradient(90deg,#ffffff,#a9d8ff 60%,#e8f6ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+h2::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:34px;border-radius:2px;background:linear-gradient(90deg,#7cc8ff,rgba(124,200,255,0));animation:ul 3.2s ease-in-out infinite alternate}
+@keyframes ul{to{width:100%}}
+.drop{background:radial-gradient(120% 140% at 50% 0%,rgba(143,211,255,.08),transparent 70%);animation:dz 3.6s ease-in-out infinite}
+@keyframes dz{50%{box-shadow:0 0 0 7px rgba(143,211,255,.05),0 0 40px -10px rgba(143,211,255,.35)}}
+.drop::before{content:"✦";display:block;font-size:26px;color:#d8efff;text-shadow:0 0 18px #8fd3ff;margin-bottom:6px;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.btn{background:linear-gradient(135deg,#ffffff,#b7dcff)}
+.tile{background:linear-gradient(160deg,rgba(30,56,100,.45),rgba(4,12,28,.6))}
+.tile::before{height:2px;background:linear-gradient(90deg,transparent,var(--c),transparent);background-size:200% 100%;animation:bar 3.5s linear infinite}
+@keyframes bar{to{background-position:-200% 0}}
+.tile strong{text-shadow:0 0 26px color-mix(in srgb,var(--c) 60%,transparent)}
+.mini div{background:rgba(143,211,255,.04);transition:transform .3s,background .3s}.mini div:hover{transform:translateY(-3px);background:rgba(143,211,255,.09)}
+.tab{transition:all .25s}.tab:hover{color:var(--text);border-color:rgba(143,211,255,.5)}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,#bfe6ff,#7cc8ff);box-shadow:0 0 22px -2px rgba(124,200,255,.6)}
+.since{border-left:3px solid #7cc8ff;background:linear-gradient(90deg,rgba(143,211,255,.14),rgba(143,211,255,.04))}
+.bar:hover{filter:brightness(1.45)}
+.line{filter:drop-shadow(0 0 5px rgba(124,200,255,.75))}
+input[type=search]:focus{box-shadow:0 0 0 3px rgba(124,200,255,.2);border-color:#7cc8ff}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <main>
 <header class="hero">
-  <div class="kicker">Instagram Social Analytics</div>
+  <div class="kicker">Followers · Unfollowers · Insights</div>
   <div class="stage" id="stage">
-    <div class="halo"></div><div class="orbit"></div>
+    <div class="halo"></div><div class="orbit"></div><span class="sp" style="left:-8%;top:20%;animation-delay:0s">✦</span><span class="sp" style="left:104%;top:34%;animation-delay:0.9s">✦</span><span class="sp" style="left:92%;top:-4%;animation-delay:1.8s">✦</span><span class="sp" style="left:-2%;top:84%;animation-delay:2.4s">✦</span><span class="sp" style="left:98%;top:88%;animation-delay:0.4s">✦</span>
     <svg id="moon" viewBox="0 0 200 200" role="img" aria-label="Moon showing your follow-back rate">
       <defs>
         <radialGradient id="body" cx="36%" cy="32%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e3ecf5"/><stop offset="1" stop-color="#8fa2ba"/></radialGradient>
@@ -107,7 +148,7 @@ input[type=search]{flex:1;min-width:0;background:rgba(4,12,28,.55);color:var(--t
       <circle cx="100" cy="100" r="90" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
     </svg>
   </div>
-  <h1>Moonwatch</h1>
+  <h1>Instagram Analytics</h1>
   <p class="sub">See who follows you back and who slipped away. It reads Instagram’s own data download, so nothing is uploaded and no one else is involved.</p>
   <div class="phase" id="phase">The moon is waiting for your data</div>
 </header>
@@ -123,7 +164,7 @@ input[type=search]{flex:1;min-width:0;background:rgba(4,12,28,.55);color:var(--t
       <li>Download the ZIP from Instagram’s email and unzip it. The files are in <b>connections → followers_and_following</b>.</li>
       <li>Drop <b>followers_1.json</b> (and any other followers files) plus <b>following.json</b> below.</li>
     </ol>
-    <p>Load a fresh download every few weeks. Moonwatch compares it with your last snapshot to find who unfollowed you.</p>
+    <p>Load a fresh download every few weeks. Instagram Analytics compares it with your last snapshot to find who unfollowed you.</p>
   </details>
   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose files"><b>Drop files here or tap to choose</b><span>followers_1.json, following.json</span></div>
   <input type="file" id="pick" multiple accept=".json,.html,.htm" hidden>
@@ -172,16 +213,33 @@ let got={followers:[],following:[]},cur=null,tab='notback',TS={},hasData=false;
 const cv=$('sky'),cx=cv.getContext('2d');let W,H,stars=[],shoot=null;
 function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
   stars=Array.from({length:Math.round(W*H/6500)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6.28,s:Math.random()*1.4+.4}))}
-size();addEventListener('resize',size);
+const P=[],motes=[];
+function mk(){motes.length=0;for(let i=0;i<Math.round(W/20);i++)motes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.6,vy:-(Math.random()*.25+.05),vx:(Math.random()-.5)*.15,p:Math.random()*6.28})}
+size();mk();addEventListener('resize',()=>{size();mk()});
 function sky(t){cx.clearRect(0,0,W,H);
   for(const s of stars){const a=RM?.6:.3+.7*Math.abs(Math.sin(t/1000*s.s+s.p));cx.fillStyle=`rgba(226,240,255,${a})`;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}
   if(RM)return;
-  if(!shoot&&Math.random()<.003)shoot={x:W*(.3+Math.random()*.7),y:Math.random()*H*.4,a:1};
+  cx.globalCompositeOperation='lighter';
+  for(const m of motes){m.x+=m.vx+Math.sin(t/2000+m.p)*.12;m.y+=m.vy;if(m.y<-10){m.y=H+10;m.x=Math.random()*W}const a=.25+.35*Math.sin(t/900+m.p);
+    cx.fillStyle=`rgba(170,220,255,${a*.25})`;cx.beginPath();cx.arc(m.x,m.y,m.r*3.2,0,6.283);cx.fill();cx.fillStyle=`rgba(235,247,255,${a})`;cx.beginPath();cx.arc(m.x,m.y,m.r*.8,0,6.283);cx.fill()}
+  for(let i=P.length-1;i>=0;i--){const q=P[i];q.x+=q.vx;q.y+=q.vy;q.vy+=.025;q.vx*=.985;q.l-=q.d;if(q.l<=0){P.splice(i,1);continue}
+    cx.fillStyle=`rgba(${q.c},${q.l*.3})`;cx.beginPath();cx.arc(q.x,q.y,q.r*3,0,6.283);cx.fill();cx.fillStyle=`rgba(255,255,255,${q.l})`;cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.283);cx.fill()}
+  cx.globalCompositeOperation='source-over';
+  if(!shoot&&Math.random()<.006)shoot={x:W*(.3+Math.random()*.7),y:Math.random()*H*.4,a:1};
   if(shoot){const g=cx.createLinearGradient(shoot.x,shoot.y,shoot.x+70,shoot.y-35);g.addColorStop(0,`rgba(225,242,255,${shoot.a})`);g.addColorStop(1,'rgba(225,242,255,0)');
     cx.strokeStyle=g;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(shoot.x,shoot.y);cx.lineTo(shoot.x+70,shoot.y-35);cx.stroke();
     shoot.x-=9;shoot.y+=4.5;shoot.a-=.012;if(shoot.a<=0)shoot=null}
 }
 
+const CL=['190,230,255','160,215,255','235,247,255','170,240,238'];
+function burst(x,y,n,s){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(Math.random()*.6+.4)*s;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-s*.2,l:1,d:.012+Math.random()*.014,r:Math.random()*1.8+.6,c:CL[i%4]})}}
+let lt=0;
+addEventListener('pointermove',e=>{if(RM)return;const n=performance.now();if(n-lt>45){lt=n;burst(e.clientX,e.clientY,1,.7)}
+  $('moon').style.transform=`translate(${(e.clientX/innerWidth-.5)*16}px,${(e.clientY/innerHeight-.5)*12}px)`;
+  const t=e.target.closest&&e.target.closest('.tile');if(t){const b=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-b.left)+'px');t.style.setProperty('--my',(e.clientY-b.top)+'px')}});
+addEventListener('pointerdown',e=>{if(!RM)burst(e.clientX,e.clientY,16,2.4)});
+function celebrate(){if(RM)return;const st=$('stage'),b=st.getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height/2,110,4.2);
+  for(let i=0;i<2;i++){const d=document.createElement('div');d.className='ring';d.style.animationDelay=i*.35+'s';st.appendChild(d);setTimeout(()=>d.remove(),2500)}}
 /* ---------- moon ---------- */
 (()=>{let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;let h='';
   for(let i=0;i<36;i++){const a=r()*6.283,d=Math.sqrt(r())*80,x=100+Math.cos(a)*d,y=100+Math.sin(a)*d,k=2+r()*r()*12;
@@ -236,11 +294,11 @@ function analyse(fo,fg,o={}){
   if(!o.demo){const same=prev&&prev.followers.join()===F.slice().sort().join()&&prev.following.join()===G.slice().sort().join();
     if(!same){snaps.push({date:new Date().toISOString(),followers:F.slice().sort(),following:G.slice().sort()});if(snaps.length>24)snaps=snaps.slice(-24);saved=save(snaps)}}
   const trend=o.trend||snaps.map(s=>({d:s.date,f:s.followers.length,g:s.following.length}));
-  hasData=true;const r=G.length?cur.mutual.length/G.length:0;toMoon(r);
+  hasData=true;const r=G.length?cur.mutual.length/G.length:0;toMoon(r);celebrate();
   const{p,w}=setPhase(Math.acos(1-2*r));$('phase').textContent=`${names(r,false)} · ${Math.round(r*100)}% of the people you follow follow you back`;
   $('out').hidden=false;
   const tiles=[[F.length,'Followers','',' #7cc8ff'],[G.length,'Following','','#eaf6ff'],[cur.notback.length,'Not following back','people who haven’t followed you back','#dce6f1'],[prev?cur.lost.length:null,'Lost followers',prev?'since your last snapshot':'needs a second snapshot','#9ff0ee']];
-  $('big').innerHTML='';tiles.forEach(t=>{const d=document.createElement('div');d.className='tile';d.style.setProperty('--c',t[3].trim());d.innerHTML='<small></small><strong>0</strong><em></em>';
+  $('big').innerHTML='';tiles.forEach((t,i)=>{const d=document.createElement('div');d.className='tile';d.style.setProperty('--i',i);d.style.setProperty('--c',t[3].trim());d.innerHTML='<small></small><strong>0</strong><em></em>';
     d.children[0].textContent=t[1];d.children[2].textContent=t[2];$('big').appendChild(d);
     if(t[0]===null)d.children[1].textContent='–';else count(d.children[1],t[0])});
   const net=prev?cur.gained.length-cur.lost.length:null;
@@ -248,8 +306,8 @@ function analyse(fo,fg,o={}){
   $('mini').innerHTML='';mini.forEach(m=>{const d=document.createElement('div');d.innerHTML='<b></b><small></small>';d.firstChild.textContent=m[0];d.lastChild.textContent=m[1];$('mini').appendChild(d)});
   $('since').textContent=prev?`Compared with your snapshot from ${new Date(prev.date||prev.d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}: ${cur.lost.length} unfollowed you and ${cur.gained.length} followed you.`:'This is your first snapshot. Load a newer download later to see who unfollowed you.'+(saved?'':' (Browser storage is unavailable, so this snapshot was not saved.)');
   donut(cur.mutual.length,cur.notback.length,cur.fans.length);bars(fo);line(trend);
-  const n=snaps.length;$('hist').textContent=o.demo?'Demo mode: nothing is saved.':`${n} snapshot${n===1?'':'s'} saved on this device. Each one lets Moonwatch spot unfollows between downloads.`;
-  tab='notback';tabs();list();$('out').scrollIntoView({behavior:RM?'auto':'smooth'})}
+  const n=snaps.length;$('hist').textContent=o.demo?'Demo mode: nothing is saved.':`${n} snapshot${n===1?'':'s'} saved on this device. Each one lets Instagram Analytics spot unfollows between downloads.`;
+  tab='notback';tabs();list();setTimeout(()=>$('out').scrollIntoView({behavior:RM?'auto':'smooth'}),RM?0:1100)}
 function count(el,v){if(RM){el.textContent=v.toLocaleString();return}const t0=performance.now();(function s(t){const k=Math.min(1,(t-t0)/1300);el.textContent=Math.round(v*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(s)})(t0)}
 
 /* ---------- charts ---------- */
@@ -300,10 +358,12 @@ pick.onchange=()=>{addFiles([...pick.files]);pick.value=''};
 drop.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
 $('go').onclick=()=>analyse(toMap('followers'),toMap('following'));
 $('demo').onclick=demo;$('q').oninput=list;
-$('csv').onclick=()=>dl(`moonwatch-${tab}.csv`,'username,date\n'+shown().map(n=>{const t=TS[tab].get(n);return n+','+(t?new Date(t*1000).toISOString().slice(0,10):'')}).join('\n'),'text/csv');
-$('bk').onclick=()=>dl('moonwatch-history.json',JSON.stringify(load()),'application/json');
+$('csv').onclick=()=>dl(`instagram-analytics-${tab}.csv`,'username,date\n'+shown().map(n=>{const t=TS[tab].get(n);return n+','+(t?new Date(t*1000).toISOString().slice(0,10):'')}).join('\n'),'text/csv');
+$('bk').onclick=()=>dl('instagram-analytics-history.json',JSON.stringify(load()),'application/json');
 $('rs').onclick=()=>$('rsf').click();
-$('rsf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const a=JSON.parse(await readF(f));if(!Array.isArray(a)||a.some(s=>!Array.isArray(s.followers)))throw 0;save(a);$('hist').textContent=`Restored ${a.length} snapshots. Load a new download to compare.`}catch(x){$('hist').textContent='That file is not a Moonwatch backup.'}e.target.value=''};
+$('rsf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const a=JSON.parse(await readF(f));if(!Array.isArray(a)||a.some(s=>!Array.isArray(s.followers)))throw 0;save(a);$('hist').textContent=`Restored ${a.length} snapshots. Load a new download to compare.`}catch(x){$('hist').textContent='That file is not a Instagram Analytics backup.'}e.target.value=''};
+const io='IntersectionObserver'in window&&!RM?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
+document.querySelectorAll('.card').forEach((c,i)=>{c.style.setProperty('--d',-i*2.3);c.classList.add('reveal');io?io.observe(c):c.classList.add('in')});
 let armed=false;$('clear').onclick=()=>{const b=$('clear');if(!armed){armed=true;b.textContent='Tap again to delete all snapshots';setTimeout(()=>{armed=false;b.textContent='Clear history'},3500);return}
   try{localStorage.removeItem(KEY)}catch(e){}armed=false;b.textContent='Clear history';$('hist').textContent='History cleared.'};
 })();
